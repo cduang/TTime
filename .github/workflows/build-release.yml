@@ -40,7 +40,11 @@ jobs:
 
       - name: Build Windows installer and portable exe
         shell: bash
-        run: npm run build:win
+        # 发布统一由 release job 完成，禁止 electron-builder 在 CI 中自动上传，否则需要 GH_TOKEN
+        run: |
+          npm run modules-update
+          npm run build
+          npx electron-builder --win --config --publish never
 
       - uses: actions/upload-artifact@v4
         with:
@@ -83,7 +87,7 @@ jobs:
         run: |
           npm run modules-update
           npm run build
-          npx electron-builder --mac --arm64 --config
+          npx electron-builder --mac --arm64 --config --publish never
 
       - uses: actions/upload-artifact@v4
         with:
