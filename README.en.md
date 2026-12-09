@@ -49,8 +49,9 @@ The main functions are `input translation`, `screenshot translation`, `selected 
 - [x] Translation source
   - [x] TTime (built-in)
   - [x] Google Translation (built-in)
-  - [x] DeepL Translation (built-in) = DeepLX Translation
+  - [x] DeepL Translation (built-in) = DeepL official oneshot free endpoint (no API key)
   - [x] Bing Translation (built-in)
+  - [x] MyMemory Translation (built-in, no API key)
   - [x] Bing dict Translation (built-in)
   - [x] Tencent TranSmart Translation (built-in)
   - [x] NiuTrans (built-in)
@@ -66,6 +67,19 @@ The main functions are `input translation`, `screenshot translation`, `selected 
   - [x] NiuTrans
   - [x] CaiYun Translation
   - [x] Papago Translation
+
+### Quotas of built-in translation services
+
+| Service | Uses someone else's key | Quota |
+| :--- | :---: | :--- |
+| DeepL (built-in) | No | Anonymous oneshot endpoint, rate-limited; 1500 chars per request, 429 on heavy use |
+| Google (built-in) | No | Unofficial gtx endpoint, free but may be rate-limited; requires Google access |
+| Bing (built-in) / Bing dict | No | Edge Translator frontend endpoint, free, policy set by Microsoft |
+| MyMemory (built-in) | No | Public API, 500 chars per request, daily IP quota |
+| NiuTrans (built-in) | Yes | Hard-coded API key from the original author, shared quota |
+| TranSmart (built-in) | Yes | Hard-coded token from the original author, shared quota |
+| TTime / TTimeAI | Yes | Hosted on the original author's server, login required |
+| Concise EN-CN dictionary | No | Offline word book, no network quota |
 
 - [x] OCR
   - [x] TTime

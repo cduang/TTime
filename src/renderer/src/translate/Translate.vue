@@ -97,6 +97,10 @@ if (isNull(cacheGet('translateServiceMap'))) {
     const niuTransBuiltInService = buildTranslateService(TranslateServiceEnum.NIU_TRANS_BUILT_IN)
     map.set(niuTransBuiltInService.id, niuTransBuiltInService)
     setTranslateServiceMap(map)
+
+    const myMemoryService = buildTranslateService(TranslateServiceEnum.MY_MEMORY)
+    map.set(myMemoryService.id, myMemoryService)
+    setTranslateServiceMap(map)
   }
 }
 

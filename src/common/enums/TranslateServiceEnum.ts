@@ -107,6 +107,11 @@ class TranslateServiceEnum {
    */
   static EC_DICT = 'EcDict'
 
+  /**
+   * MyMemory翻译(内置)
+   */
+  static MY_MEMORY = 'MyMemory'
+
 }
 
 export default TranslateServiceEnum

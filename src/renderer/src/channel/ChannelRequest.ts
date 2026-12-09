@@ -5,6 +5,7 @@ import { DeepLChannelRequest } from './DeepLChannelRequest'
 import { AzureOpenAIChannelRequest } from './AzureOpenAIChannelRequest'
 import { BaiduChannelRequest } from './BaiduChannelRequest'
 import { TTimeAIChannelRequest } from './TTimeAIChannelRequest'
+import { MyMemoryChannelRequest } from './MyMemoryChannelRequest'
 
 class ChannelRequest {
   /**
@@ -41,6 +42,15 @@ class ChannelRequest {
    */
   static googlebuiltinTranslate = (info): void => {
     GoogleChannelRequest.apiTranslateByGoogleBuiltIn(info)
+  }
+
+  /**
+   * MyMemory翻译(内置)
+   *
+   * @param info 翻译信息
+   */
+  static mymemoryTranslate = (info): void => {
+    MyMemoryChannelRequest.apiTranslate(info)
   }
 
   /**

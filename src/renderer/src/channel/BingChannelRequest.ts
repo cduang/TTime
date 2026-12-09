@@ -1,4 +1,3 @@
-import { isNull } from '../../../common/utils/validate'
 import HttpMethodType from '../enums/HttpMethodTypeClassEnum'
 import request from '../utils/requestNotHandle'
 import R from '../../../common/class/R'
@@ -8,79 +7,25 @@ import { commonError } from '../utils/RequestUtil'
 import { AxiosPromise } from 'axios'
 
 class BingChannelRequest {
-  static BING_TOKEN = ''
-
-  /**
-   * 获取Token
-   */
-  static getToken = (): Promise<string> => {
-    return request({
-      baseURL: 'https://edge.microsoft.com/',
-      url: 'translate/auth',
-      method: HttpMethodType.GET
-    })
-  }
-
-  /**
-   * 刷新Token
-   */
-  static refreshToken = async (): Promise<void> => {
-    window.api.logInfoEvent('[Bing获取Token事件] - 开始检测token ')
-    if (isNull(BingChannelRequest.BING_TOKEN)) {
-      window.api.logInfoEvent('[Bing获取Token事件] - Token不存在，开始初始化 ')
-      // 不存在Token时进行获取
-      await BingChannelRequest.getToken().then((token) => {
-        window.api.logInfoEvent('[Bing获取Token事件] - Token获取成功：', token)
-        BingChannelRequest.BING_TOKEN = token
-      })
-      return
-    }
-    // token存在则进行校验当前token有效期是否小于或等于一分钟 如果满足这个条件则刷新Token
-    const tokenInfo = JSON.parse(window.atob(BingChannelRequest.BING_TOKEN.split('.')[1]))
-    // 待校验的时间戳，秒级别
-    const timestamp = tokenInfo['exp']
-    // 当前时间的时间戳，转换为秒级别
-    const currentTime = Math.floor(Date.now() / 1000)
-    // 时间差，单位：秒
-    const timeDifference = timestamp - currentTime
-    if (timeDifference <= 60) {
-      window.api.logInfoEvent('[Bing获取Token事件] - Token已失效，开始重新获取 ')
-      // 剩余时间小于或等于一分钟 重新更新Token
-      await BingChannelRequest.getToken()
-        .then((token) => {
-          window.api.logInfoEvent('[Bing获取Token事件] - Token获取成功：', token)
-          BingChannelRequest.BING_TOKEN = token
-        })
-        .catch((err) => {
-          window.api.logInfoEvent('[Bing获取Token事件] - 异常：', err)
-        })
-    }
-  }
-
   /**
    * 翻译
    *
+   * 微软已于 2026-07 下线 edge.microsoft.com/translate/auth 令牌端点，
+   * 改用 Edge 翻译前端当前使用的 translatetext 接口（无需鉴权）。
+   * 响应结构与旧的 api-edge 接口一致，后台解析逻辑无需改动。
+   *
    * @param info 翻译信息
    */
-  static apiTranslateByBingRequest = async (info): Promise<AxiosPromise> => {
-    if (info.languageType === 'auto') {
-      info.languageType = ''
-    }
-    await BingChannelRequest.refreshToken()
+  static apiTranslateByBingRequest = (info): Promise<AxiosPromise> => {
     return request({
-      baseURL: 'https://api-edge.cognitive.microsofttranslator.com/',
-      url: 'translate',
+      baseURL: 'https://edge.microsoft.com',
+      url: '/translate/translatetext',
       method: HttpMethodType.POST,
-      headers: {
-        authorization: 'Bearer ' + BingChannelRequest.BING_TOKEN
-      },
       params: {
-        from: info.languageType,
-        to: info.languageResultType,
-        'api-version': '3.0',
-        includeSentenceLength: true
+        from: info.languageType === 'auto' ? '' : info.languageType,
+        to: info.languageResultType
       },
-      data: [{ Text: info.translateContent }]
+      data: [info.translateContent]
     })
   }
 
