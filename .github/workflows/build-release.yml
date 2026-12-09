@@ -51,7 +51,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    runs-on: macos-14
+    # macOS 14 镜像已于 2026-11-02 下线；macos-15 是 GitHub 当前标准 arm64 镜像
+    runs-on: macos-15
     # macOS 构建失败不应阻塞 Windows 安装包发布
     continue-on-error: true
     steps:
